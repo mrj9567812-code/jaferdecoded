@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#07111f">
+<title>Editorial Studio | JaferDecoded</title>
+<style>
+:root{color-scheme:dark;--bg:#07111f;--panel:#0d1a2b;--line:#26384c;--text:#f4f7fb;--muted:#9aabbd;--cyan:#45d6d0}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 system-ui,sans-serif}.wrap{width:min(1120px,calc(100% - 32px));margin:auto}.top{padding:24px 0;border-bottom:1px solid var(--line)}a{color:var(--cyan)}.brand{font-weight:800;font-size:20px}.brand span{color:var(--cyan)}main{padding:36px 0 70px}.intro{max-width:760px;margin-bottom:28px}.intro h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:8px 0}.intro p,.hint{color:var(--muted)}.notice{padding:14px 16px;border:1px solid #79652d;background:#251f12;border-radius:8px;color:#f1d99a;margin:20px 0}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.8fr);gap:22px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}.panel h2{margin:0 0 16px;font-size:19px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}.field.full{grid-column:1/-1}label{font-size:12px;color:#c4d0dd;font-weight:700}input,select,textarea{width:100%;background:#081321;border:1px solid var(--line);border-radius:6px;padding:11px;color:var(--text);font:inherit}textarea{min-height:180px;resize:vertical}#body{min-height:340px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}button{border:0;border-radius:6px;padding:11px 15px;background:var(--cyan);color:#071321;font-weight:800;cursor:pointer}button.secondary{background:#1a2a3d;color:var(--text);border:1px solid var(--line)}.preview{min-height:300px;background:#081321;border:1px solid var(--line);border-radius:8px;padding:20px;overflow-wrap:anywhere}.preview h1{font-size:28px;line-height:1.2}.preview img{max-width:100%;border-radius:8px}.status{color:var(--cyan);min-height:24px;font-size:13px}.small{font-size:12px;color:var(--muted)}@media(max-width:850px){.layout{grid-template-columns:1fr}}@media(max-width:560px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}.panel{padding:16px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html" style="text-decoration:none;color:inherit">JD<span>.</span> JaferDecoded</a></div></header>
+<main class="wrap">
+<section class="intro"><p style="color:var(--cyan);font-weight:800;letter-spacing:2px;font-size:11px">INTERNAL WORKSPACE</p><h1>Editorial Studio</h1><p>Prepare a complete article page and a homepage card for JaferDecoded. Fill in the details, preview the story, then export the files for review and publishing.</p></section>
+<div class="notice"><strong>Publishing & privacy:</strong> This is a static-site drafting tool, not a secure admin login or live CMS. Drafts are saved in this browser only. Export the generated files and commit them to your GitHub repository to publish. Do not enter passwords, private notes, or confidential information here.</div>
+<div class="layout">
+<section class="panel">
+<h2>Article details</h2>
+<form id="editor">
+<div class="grid">
+<div class="field full"><label for="title">Headline *</label><input id="title" required placeholder="Write a clear, accurate headline"></div>
+<div class="field"><label for="slug">URL slug *</label><input id="slug" required placeholder="example-news-update"></div>
+<div class="field"><label for="category">Category *</label><select id="category"><option value="AI">AI & Science</option><option value="Security">Cybersecurity</option><option value="Gaming">Gaming</option><option value="Gadgets">Gadgets</option></select></div>
+<div class="field full"><label for="description">SEO description *</label><textarea id="description" required maxlength="165" style="min-height:78px" placeholder="A concise summary for search results (aim for 150–160 characters)."></textarea><span class="small" id="desc-count">0 / 165</span></div>
+<div class="field"><label for="author">Author</label><input id="author" value="JaferDecoded"></div>
+<div class="field"><label for="date">Publication date</label><input id="date" type="date"></div>
+<div class="field full"><label for="image">Featured image URL *</label><input id="image" type="url" required placeholder="https://..."></div>
+<div class="field full"><label for="source">Original source / reference URL</label><input id="source" type="url" placeholder="https://..."></div>
+<div class="field full"><label for="body">Article body * (use plain text; separate paragraphs with a blank line)</label><textarea id="body" required placeholder="Write the original, fact-checked article here..."></textarea></div>
+</div>
+<div class="actions"><button type="submit">Update preview</button><button type="button" class="secondary" id="save">Save draft in this browser</button><button type="button" class="secondary" id="clear">Clear form</button></div>
+<p class="status" id="status" role="status"></p>
+</form>
+</section>
+<aside class="panel">
+<h2>Article preview</h2><div class="preview" id="preview"><p class="small">Your article preview will appear here.</p></div>
+<div class="actions"><button type="button" id="download">Download article HTML</button><button type="button" class="secondary" id="copy-card">Copy homepage card</button></div>
+<p class="small">After exporting, upload the article HTML into the <code>articles/</code> folder and add the copied card inside <code>#article-grid</code> in <code>index.html</code>.</p>
+</aside>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const fields=['title','slug','category','description','author','date','image','source','body'];
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slugify=s=>s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+$('date').value=new Date().toISOString().slice(0,10);
+$('title').addEventListener('input',()=>{if(!$('slug').dataset.edited)$('slug').value=slugify($('title').value)});
+$('slug').addEventListener('input',()=>{$('slug').dataset.edited='1';$('slug').value=slugify($('slug').value)});
+$('description').addEventListener('input',()=>$('desc-count').textContent=$('description').value.length+' / 165');
+function data(){return Object.fromEntries(fields.map(k=>[k,$(k).value.trim()]));}
+function paragraphs(s){return s.split(/\n\s*\n/).map(p=>'<p>'+esc(p).replace(/\n/g,'<br>')+'</p>').join('\n');}
+function render(){
+ const d=data(); if(!d.title||!d.slug||!d.description||!d.image||!d.body){$('status').textContent='Add the required headline, slug, description, image URL and article body.';return false;}
+ $('preview').innerHTML='<span class="small">'+esc(d.category.toUpperCase())+' · '+esc(d.date)+'</span><h1>'+esc(d.title)+'</h1><p>'+esc(d.description)+'</p><img src="'+esc(d.image)+'" alt="'+esc(d.title)+'"><div>'+paragraphs(d.body)+'</div>';
+ $('status').textContent='Preview updated. Check facts, links, image rights and spelling before publishing.';return true;
+}
+function articleHTML(){
+ const d=data(),url='https://mrj9567812-code.github.io/jaferdecoded/articles/'+d.slug+'.html';
+ const json=JSON.stringify({'@context':'https://schema.org','@type':'NewsArticle','headline':d.title,'description':d.description,'image':[d.image],'datePublished':d.date,'dateModified':d.date,'author':{'@type':'Organization','name':d.author||'JaferDecoded'},'publisher':{'@type':'Organization','name':'JaferDecoded'},'mainEntityOfPage':url});
+ return '<!doctype html>\n<html lang="en"><head>\n<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n<title>'+esc(d.title)+' | JaferDecoded</title>\n<meta name="description" content="'+esc(d.description)+'">\n<link rel="canonical" href="'+url+'">\n<meta property="og:type" content="article"><meta property="og:title" content="'+esc(d.title)+'"><meta property="og:description" content="'+esc(d.description)+'"><meta property="og:image" content="'+esc(d.image)+'"><meta property="og:url" content="'+url+'">\n<meta name="twitter:card" content="summary_large_image">\n<script type="application/ld+json">'+json+'</'+'script>\n<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../article.css"><script src="../article.js" defer></'+'script>\n</head><body><header class="site-header"><div class="container nav-wrap"><a class="brand" href="../index.html"><span class="brand-mark">JD<span>.</span></span><span class="brand-name">Jafer<span>Decoded</span></span></a><a class="header-cta" href="../index.html">Home ↗</a></div></header>\n<main class="container article-shell"><nav class="article-breadcrumb"><a href="../index.html">Home</a> / <a href="../index.html#latest">Latest stories</a> / '+esc(d.category)+'</nav><header class="article-header"><span class="article-category">'+esc(d.category.toUpperCase())+'</span><h1>'+esc(d.title)+'</h1><p class="article-deck">'+esc(d.description)+'</p><div class="article-byline"><strong>'+esc(d.author||'JaferDecoded')+'</strong><span>•</span><time datetime="'+esc(d.date)+'">'+esc(d.date)+'</time><span>•</span><span id="reading-time"></span></div></header><figure class="article-hero-image"><img src="'+esc(d.image)+'" alt="'+esc(d.title)+'"><figcaption>'+esc(d.title)+'</figcaption></figure><div class="article-layout"><article class="article-content" id="article-content">'+paragraphs(d.body)+(d.source?'<p class="article-source">Source / further reading: <a href="'+esc(d.source)+'" rel="nofollow noopener" target="_blank">Read the original source</a></p>':'')+'</article></div><a class="back-home" href="../index.html#latest">← Back to latest stories</a></main><footer class="site-footer"><div class="container footer-inner"><span>© '+new Date().getFullYear()+' JaferDecoded</span><span>Technology, decoded for everyone.</span></div></footer></body></html>';
+}
+function cardHTML(){const d=data(),path='articles/'+d.slug+'.html';return '<article class="article-card" data-category="'+esc(d.category)+'" data-search="'+esc((d.title+' '+d.description+' '+d.category).toLowerCase())+'">\n<a class="article-image" href="'+path+'"><img src="'+esc(d.image)+'" alt="'+esc(d.title)+'"><span class="image-tag">'+esc(d.category.toUpperCase())+'</span></a>\n<div class="article-body"><div class="article-meta"><span>'+esc(d.category.toUpperCase())+'</span><span>•</span><span>READ TIME AUTO-CALCULATED</span></div><h3><a href="'+path+'">'+esc(d.title)+'</a></h3><p>'+esc(d.description)+'</p><a class="read-link" href="'+path+'">Read story <span>→</span></a></div></article>';}
+$('editor').addEventListener('submit',e=>{e.preventDefault();render()});
+$('save').addEventListener('click',()=>{localStorage.setItem('jd-editor-draft',JSON.stringify(data()));$('status').textContent='Draft saved in this browser only.'});
+$('clear').addEventListener('click',()=>{if(confirm('Clear all article fields?')){$('editor').reset();$('date').value=new Date().toISOString().slice(0,10);$('preview').innerHTML='<p class="small">Your article preview will appear here.</p>';$('status').textContent='Form cleared.'}});
+$('download').addEventListener('click',()=>{if(!render())return;const blob=new Blob([articleHTML()],{type:'text/html;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=slugify($('slug').value)+'.html';a.click();URL.revokeObjectURL(a.href)});
+$('copy-card').addEventListener('click',async()=>{if(!render())return;try{await navigator.clipboard.writeText(cardHTML());$('status').textContent='Homepage card copied. Paste it inside #article-grid in index.html.'}catch(e){$('status').textContent='Clipboard unavailable. Try copying from the generated article card in the source.'}});
+const draft=localStorage.getItem('jd-editor-draft');if(draft){try{const d=JSON.parse(draft);fields.forEach(k=>{if(d[k]!==undefined)$(k).value=d[k]});$('desc-count').textContent=$('description').value.length+' / 165';render();$('status').textContent='Your saved browser draft has been restored.'}catch(e){}}
+</script>
+</body></html>

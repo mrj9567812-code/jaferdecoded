@@ -52,8 +52,9 @@ $('slug').addEventListener('input',()=>{$('slug').dataset.edited='1';$('slug').v
 $('description').addEventListener('input',()=>$('desc-count').textContent=$('description').value.length+' / 165');
 function data(){return Object.fromEntries(fields.map(k=>[k,$(k).value.trim()]));}
 function paragraphs(s){return s.split(/\n\s*\n/).map(p=>'<p>'+esc(p).replace(/\n/g,'<br>')+'</p>').join('\n');}
+function isHttpUrl(value){try{const u=new URL(value);return u.protocol==='https:'||u.protocol==='http:'}catch(e){return false}}
 function render(){
- const d=data(); if(!d.title||!d.slug||!d.description||!d.image||!d.body){$('status').textContent='Add the required headline, slug, description, image URL and article body.';return false;}
+ const d=data(); if(!d.title||!d.slug||!d.description||!d.image||!d.body){$('status').textContent='Add the required headline, slug, description, image URL and article body.';return false;} if(!isHttpUrl(d.image)||(d.source&&!isHttpUrl(d.source))){$('status').textContent='Use a valid http:// or https:// URL for the image and source.';return false;}
  $('preview').innerHTML='<span class="small">'+esc(d.category.toUpperCase())+' · '+esc(d.date)+'</span><h1>'+esc(d.title)+'</h1><p>'+esc(d.description)+'</p><img src="'+esc(d.image)+'" alt="'+esc(d.title)+'"><div>'+paragraphs(d.body)+'</div>';
  $('status').textContent='Preview updated. Check facts, links, image rights and spelling before publishing.';return true;
 }

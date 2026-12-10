@@ -64,3 +64,7 @@ For example, if your new page is `articles/quantum-computing-research.html`, the
 ## A note about this setup
 
 This is a beginner-friendly manual publishing workflow, not an automatic editor or admin dashboard. Each article is a separate HTML file. You can ask ChatGPT to prepare the article page and homepage card from your finished, fact-checked story, then add the files to GitHub.
+
+## Use the Editorial Studio
+
+Open `editor.html` in the published site to prepare an article page and homepage card. The studio can preview a story, save a draft in the current browser, export an HTML article, and copy a homepage card snippet. It is a client-side drafting aid only: it does not authenticate editors, upload files, or commit changes to GitHub. Keep it out of search results and do not enter secrets. To publish, review the exported HTML, add it under `articles/`, paste the card into `index.html`, and commit both files to `main`.

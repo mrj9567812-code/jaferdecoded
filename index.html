@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JaferDecoded brings you the latest technology news, AI breakthroughs, cybersecurity updates, gaming stories and gadget insights.">
+  <meta name="keywords" content="technology news, AI news, cybersecurity, gaming, gadgets, JaferDecoded">
+  <meta name="author" content="JaferDecoded">
+  <meta name="theme-color" content="#07111f">
+  <meta property="og:title" content="JaferDecoded — Technology, Decoded">
+  <meta property="og:description" content="The latest in technology, AI, cybersecurity, gaming and innovation.">
+  <meta property="og:type" content="website">
+  <title>JaferDecoded — Technology, Decoded</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="top-strip"><div class="container top-strip-inner"><span>THE FUTURE, EXPLAINED.</span><span class="top-date">Independent technology stories for curious minds</span></div></div>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#" aria-label="JaferDecoded home"><span class="brand-mark">JD<span>.</span></span><span class="brand-name">Jafer<span>Decoded</span></span></a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="active" href="#home">Home</a><a href="#latest">Latest News</a><a href="#categories">Categories</a><a href="#about">About</a>
+      </nav>
+      <a class="header-cta" href="#latest">Explore stories <span>↗</span></a>
+    </div>
+  </header>
+  <main id="home">
+    <section class="hero-section">
+      <div class="container">
+        <div class="section-kicker"><span class="live-dot"></span> YOUR DAILY TECH BRIEFING <span class="kicker-line"></span></div>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">TECHNOLOGY • IDEAS • WHAT'S NEXT</p>
+            <h1>Technology moves fast.<br><span>We make it clear.</span></h1>
+            <p class="hero-description">Discover the stories shaping tomorrow — from artificial intelligence and cybersecurity to gaming, gadgets and scientific breakthroughs.</p>
+            <a class="primary-button" href="#latest">Read the latest <span>→</span></a>
+            <div class="hero-note"><span class="note-icon">✳</span> Clear insights. Important stories. No noise.</div>
+          </div>
+          <div class="hero-visual">
+            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=85" alt="Glowing digital planet representing global technology and connectivity">
+            <div class="visual-overlay"></div>
+            <div class="visual-caption"><span>THE BIG PICTURE</span><strong>A world powered by ideas</strong></div>
+            <div class="visual-index">01 <span>/</span> 04</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="ticker"><div class="container ticker-inner"><span class="ticker-label">ON OUR RADAR</span><span>ARTIFICIAL INTELLIGENCE</span><i>✳</i><span>CYBERSECURITY</span><i>✳</i><span>GAMING</span><i>✳</i><span>FUTURE TECH</span></div></section>
+    <section class="content-section" id="latest">
+      <div class="container">
+        <div class="section-heading"><div><p class="eyebrow">FRESH FROM THE TECH WORLD</p><h2>Latest <span>stories</span></h2></div><div class="search-wrap"><span>⌕</span><input id="article-search" type="search" placeholder="Search stories..." aria-label="Search stories"></div></div>
+        <div class="category-pills" id="categories">
+          <button class="category-pill selected" data-filter="all">All stories</button><button class="category-pill" data-filter="AI">AI & Science</button><button class="category-pill" data-filter="Security">Cybersecurity</button><button class="category-pill" data-filter="Gaming">Gaming</button><button class="category-pill" data-filter="Gadgets">Gadgets</button>
+        </div>
+        <div class="article-grid" id="article-grid">
+          <article class="article-card featured-card" data-category="AI" data-search="quantum computing artificial intelligence science future computers">
+            <a class="article-image" href="#article-quantum"><img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=1000&q=85" alt="Abstract glowing scientific visualization"><span class="image-tag">AI & SCIENCE</span></a>
+            <div class="article-body"><div class="article-meta"><span>FEATURED</span><span>•</span><span>5 MIN READ</span></div><h3><a href="#article-quantum" id="article-quantum">Quantum computing: the next leap in technology</a></h3><p>Explore how a new generation of computing could help researchers tackle problems that challenge today's machines.</p><a class="read-link" href="#article-quantum">Explore story <span>→</span></a></div>
+          </article>
+          <article class="article-card" data-category="Security" data-search="cybersecurity online privacy digital security data protection">
+            <a class="article-image" href="#article-security"><img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=900&q=85" alt="Digital security concept with a lock"><span class="image-tag">CYBERSECURITY</span></a>
+            <div class="article-body"><div class="article-meta"><span>SECURITY</span><span>•</span><span>4 MIN READ</span></div><h3><a href="#article-security" id="article-security">Why digital security matters more than ever</a></h3><p>A simple look at the changing risks facing people and businesses online.</p><a class="read-link" href="#article-security">Explore story <span>→</span></a></div>
+          </article>
+          <article class="article-card" data-category="Gaming" data-search="gaming video games visual skills research">
+            <a class="article-image" href="#article-gaming"><img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=85" alt="Gaming setup with colorful screens"><span class="image-tag">GAMING</span></a>
+            <div class="article-body"><div class="article-meta"><span>GAMING</span><span>•</span><span>3 MIN READ</span></div><h3><a href="#article-gaming" id="article-gaming">Gaming is about more than entertainment</a></h3><p>Researchers continue to investigate how interactive games relate to attention and visual skills.</p><a class="read-link" href="#article-gaming">Explore story <span>→</span></a></div>
+          </article>
+          <article class="article-card" data-category="Gadgets" data-search="smartphones gadgets mobile technology innovation">
+            <a class="article-image" href="#article-gadgets"><img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=85" alt="Modern smartphone close-up"><span class="image-tag">GADGETS</span></a>
+            <div class="article-body"><div class="article-meta"><span>GADGETS</span><span>•</span><span>4 MIN READ</span></div><h3><a href="#article-gadgets" id="article-gadgets">The technology trends changing our devices</a></h3><p>From smarter software to useful hardware, discover what is shaping the next wave of gadgets.</p><a class="read-link" href="#article-gadgets">Explore story <span>→</span></a></div>
+          </article>
+          <article class="article-card" data-category="AI" data-search="artificial intelligence machine learning future AI">
+            <a class="article-image" href="#article-ai"><img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&q=85" alt="Artificial intelligence digital brain illustration"><span class="image-tag">AI & SCIENCE</span></a>
+            <div class="article-body"><div class="article-meta"><span>ARTIFICIAL INTELLIGENCE</span><span>•</span><span>6 MIN READ</span></div><h3><a href="#article-ai" id="article-ai">How AI is changing the way we work</a></h3><p>Understand the tools, opportunities and questions behind the fast-moving AI revolution.</p><a class="read-link" href="#article-ai">Explore story <span>→</span></a></div>
+          </article>
+          <article class="article-card" data-category="Security" data-search="privacy passwords data online protection cybersecurity">
+            <a class="article-image" href="#article-privacy"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=85" alt="Person working at a laptop"><span class="image-tag">CYBERSECURITY</span></a>
+            <div class="article-body"><div class="article-meta"><span>PRIVACY</span><span>•</span><span>3 MIN READ</span></div><h3><a href="#article-privacy" id="article-privacy">Everyday steps to protect your online privacy</a></h3><p>Practical habits that can help you take better care of your personal information.</p><a class="read-link" href="#article-privacy">Explore story <span>→</span></a></div>
+          </article>
+        </div>
+        <p class="no-results" id="no-results" hidden>No stories found. Try another search.</p>
+        <p class="demo-note">Demo stories are placeholders. We'll replace these with your real articles as we build the site.</p>
+      </div>
+    </section>
+    <section class="about-section" id="about"><div class="container about-inner"><div class="about-symbol">JD<span>.</span></div><div><p class="eyebrow">ABOUT JAFERDECODED</p><h2>Tech news, made <span>understandable.</span></h2><p>JaferDecoded is a technology-focused publication built for readers who want to understand what's happening in the digital world — without the jargon.</p></div><a class="outline-button" href="mailto:hello@jaferdecoded.com">Get in touch ↗</a></div></section>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><a class="brand footer-brand" href="#"><span class="brand-mark">JD<span>.</span></span><span class="brand-name">Jafer<span>Decoded</span></span></a><p>Technology, decoded for everyone.</p><span>© <span id="year"></span> JaferDecoded. All rights reserved.</span></div></footer>
+</body>
+</html>
